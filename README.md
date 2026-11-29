@@ -1,61 +1,67 @@
 # Banking Management System
 
-A web-based Banking Management System built with **Python, Flask, and MySQL**. The application allows customers to manage their bank accounts and perform basic banking transactions through a simple and user-friendly interface.
+A web-based Banking Management System built using Python Flask and MySQL. The system allows customers to manage their bank accounts and perform basic banking transactions through a simple web interface.
 
-## Project Overview
+## 1. Project Overview
 
-The Banking Management System is designed to simulate essential banking operations. It provides secure user authentication, account management, transaction processing, and an administrative dashboard.
+The Banking Management System provides two user roles:
 
-The system uses Flask for backend development and MySQL for storing user, account, and transaction data.
+- **Customer:** Can access personal accounts and perform banking operations.
+- **Admin:** Can access the administration dashboard and monitor system information.
 
-## Features
+## 2. Main Features
 
 ### Customer Features
 - User registration and login.
 - Secure password hashing.
-- Customer dashboard.
-- View bank account details and balances.
+- View bank accounts and balances.
 - Deposit money.
 - Withdraw money.
 - Transfer money between accounts.
 - View transaction history.
-- Secure logout.
+- Logout securely.
 
-### Administrator Features
-- Dedicated Admin Dashboard.
-- View registered users.
-- View bank accounts.
-- Monitor total account balances.
-- View recent transactions.
-- Search and review banking records.
+### Admin Features
+- Access the admin dashboard.
+- View total users.
+- View total accounts.
+- View total balance.
+- View total transactions.
+- Search and review users.
+- Review recent transactions.
 
-### Security Features
-- Password hashing using Werkzeug.
-- Session-based authentication.
-- Role-based access control.
-- CSRF protection.
-- Protected routes.
-- Environment-based configuration for sensitive settings.
+## 3. Technologies Used
 
-## Technologies Used
+- Python
+- Flask
+- MySQL
+- MySQL Connector
+- HTML5
+- CSS3
+- Flask-WTF
+- Werkzeug Security
 
-| Technology | Purpose |
-|---|---|
-| Python | Backend programming |
-| Flask | Web framework |
-| MySQL | Database management |
-| HTML5 | Page structure |
-| CSS3 | User interface and styling |
-| Jinja2 | Dynamic HTML templates |
-| Werkzeug | Password hashing |
-| Flask-WTF | CSRF protection |
-| python-dotenv | Environment configuration |
-| mysql-connector-python | MySQL connection |
-
-## Project Structure
+## 4. Project Structure
 
 ```text
 Banking-Management-System/
+│
+├── database/
+│   └── schema.sql
+│
+├── static/
+│   └── css/
+│       └── style.css
+│
+├── templates/
+│   ├── admin.html
+│   ├── dashboard.html
+│   ├── deposit.html
+│   ├── history.html
+│   ├── login.html
+│   ├── register.html
+│   ├── transfer.html
+│   └── withdraw.html
 │
 ├── app.py
 ├── config.py
@@ -63,52 +69,44 @@ Banking-Management-System/
 ├── requirements.txt
 ├── README.md
 ├── LICENSE
-│
-├── static/
-│   └── css/
-│       └── style.css
-│
-└── templates/
-    ├── admin.html
-    ├── base.html
-    ├── dashboard.html
-    ├── deposit.html
-    ├── history.html
-    ├── login.html
-    ├── register.html
-    ├── transfer.html
-    └── withdraw.html
+└── .gitignore
 ```
 
-## Database
+## 5. Database
 
-The application uses MySQL with a database named:
+The project uses MySQL with a database named:
 
 `banking_system`
 
-The main database tables are:
+The database contains three main tables:
 
-- **users:** Stores user information and authentication data.
-- **accounts:** Stores bank account numbers, balances, currencies, and account statuses.
-- **transactions:** Stores deposits, withdrawals, and transfers.
+| Table | Description |
+|---|---|
+| users | Stores user information and roles |
+| accounts | Stores bank accounts and balances |
+| transactions | Stores banking transaction records |
 
-The database must be created and configured before running the application.
+The database schema is provided in:
 
-## Installation and Setup
+`database/schema.sql`
 
-### 1. Clone the Repository
+## 6. Installation and Setup
+
+### Requirements
+
+- Python 3
+- MySQL Server
+- MySQL Workbench
+- Git
+
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/omarsalah5197-alt/Banking-Management-System.git
-```
-
-### 2. Navigate to the Project Folder
-
-```bash
 cd Banking-Management-System
 ```
 
-### 3. Create a Virtual Environment
+### Step 2: Create a Virtual Environment
 
 ```bash
 python -m venv venv
@@ -116,42 +114,46 @@ python -m venv venv
 
 Activate it on Windows:
 
-```bash
+```powershell
 venv\Scripts\activate
 ```
 
-### 4. Install Dependencies
+### Step 3: Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Configure Environment Variables
+### Step 4: Configure MySQL
+
+Create a MySQL database named:
+
+```sql
+CREATE DATABASE banking_system;
+```
+
+To create the tables, execute the SQL statements in:
+
+`database/schema.sql`
+
+### Step 5: Configure Environment Variables
 
 Create a `.env` file in the project root directory.
 
-Add your local configuration:
+Add your local database configuration:
 
 ```env
 DB_HOST=localhost
 DB_USER=root
-DB_PASSWORD=YOUR_MYSQL_PASSWORD
+DB_PASSWORD=your_mysql_password
 DB_NAME=banking_system
 DB_PORT=3306
-
-FLASK_SECRET_KEY=YOUR_SECRET_KEY
+FLASK_SECRET_KEY=your_own_secret_key
 ```
 
 Replace the example values with your own local configuration. Never upload your `.env` file to GitHub.
 
-### 6. Configure MySQL
-
-- Open MySQL Workbench.
-- Create a database named `banking_system`.
-- Create the required tables: `users`, `accounts`, and `transactions`.
-- Ensure that the table structures match the SQL queries and relationships used in `app.py`.
-
-### 7. Run the Application
+### Step 6: Run the Application
 
 ```bash
 python app.py
@@ -159,31 +161,25 @@ python app.py
 
 Open your browser and visit:
 
-```text
-http://127.0.0.1:5000
-```
+`http://127.0.0.1:5000`
 
-## Main Banking Operations
+## 7. Security
 
-| Operation | Description |
-|---|---|
-| Deposit | Adds money to a bank account. |
-| Withdraw | Removes money from a bank account. |
-| Transfer | Moves money between bank accounts. |
-| Transaction History | Displays previous banking transactions. |
+The project includes:
 
-## Project Purpose
+- Password hashing.
+- Session-based authentication.
+- Role-based access control.
+- CSRF protection.
+- Environment-based configuration.
+- Database constraints for transaction amounts and account balances.
 
-This project was developed as a practical application of backend web development and database management concepts.
+## 8. Project Purpose
 
-It demonstrates the integration of Python, Flask, MySQL, authentication, and transaction processing in a complete web application.
+This project was developed as a practical application of database management, backend development, authentication, and web application development concepts.
 
-## Author
+## 9. Author
 
 **Omar Salah**
 
 GitHub: https://github.com/omarsalah5197-alt
-
----
-
-**Banking Management System — Secure and Simple Banking Operations.**
