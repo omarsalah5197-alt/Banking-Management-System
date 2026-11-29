@@ -171,6 +171,7 @@ def login_required(function):
     return wrapper
 
 
+
 def admin_required(function):
     @wraps(function)
     def wrapper(*args, **kwargs):
@@ -178,11 +179,44 @@ def admin_required(function):
         if "user_id" not in session:
             return redirect(url_for("login"))
 
-        if session.get("role") != "ADMIN":
-            flash("Access denied. Admin only.")
+        db = get_connection()
+
+        if not db:
+            flash("Database connection failed.")
             return redirect(url_for("dashboard"))
 
-        return function(*args, **kwargs)
+        cursor = None
+
+        try:
+            cursor = db.cursor(dictionary=True)
+
+            cursor.execute(
+                "SELECT role FROM users WHERE user_id = %s",
+                (session["user_id"],)
+            )
+
+            user = cursor.fetchone()
+
+            if not user:
+                session.clear()
+                return redirect(url_for("login"))
+
+            if user["role"] != "ADMIN":
+                session["role"] = user["role"]
+                flash("Access denied. Admin only.")
+                return redirect(url_for("dashboard"))
+
+            session["role"] = user["role"]
+
+            return function(*args, **kwargs)
+
+        except Exception:
+            app.logger.exception("Admin authorization failed")
+            flash("Unable to verify admin permissions.")
+            return redirect(url_for("dashboard"))
+
+        finally:
+            close_database(cursor, db)
 
     return wrapper
 
