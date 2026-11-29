@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking System | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-wrapper">
+
+    <!-- NAVBAR -->
+    <nav class="dashboard-navbar">
+        <a href="{{ url_for('dashboard') }}" class="brand">
+            <span class="brand-icon">B</span>
+            <span>Bank<span class="brand-highlight">System</span></span>
+        </a>
+
+        <div class="nav-actions">
+            <a href="{{ url_for('history') }}">Transactions</a>
+
+            {% if session.get('role') == 'ADMIN' %}
+                <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        </div>
+    </nav>
+
+    <main class="dashboard-content">
+
+        <!-- WELCOME -->
+        <section class="welcome-section">
+            <div>
+                <p class="welcome-label">CUSTOMER DASHBOARD</p>
+                <h1>Welcome back, {{ user_name }}!</h1>
+                <p>Manage your accounts and transactions in one place.</p>
+            </div>
+
+            <div class="welcome-icon">↗</div>
+        </section>
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="dashboard-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- ACCOUNT SUMMARY -->
+        <section class="section-block">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-subtitle">YOUR FINANCES</p>
+                    <h2>My Accounts</h2>
+                </div>
+
+                <span class="account-count">
+                    {{ accounts|length }} Account(s)
+                </span>
+            </div>
+
+            <div class="accounts-grid">
+
+                {% if accounts %}
+                    {% for account in accounts %}
+
+                        <article class="account-card">
+
+                            <div class="account-card-top">
+                                <span class="account-label">BANK ACCOUNT</span>
+
+                                {% if account.status == 'ACTIVE' %}
+                                    <span class="status-active">Active</span>
+                                {% else %}
+                                    <span class="status-frozen">Frozen</span>
+                                {% endif %}
+                            </div>
+
+                            <p class="account-number">
+                                {{ account.account_number }}
+                            </p>
+
+                            <p class="balance-label">Available Balance</p>
+
+                            <h2 class="account-balance">
+                                {{ "%.2f"|format(account.balance|float) }}
+                                <small>{{ account.currency }}</small>
+                            </h2>
+
+                            <p class="account-id">
+                                Account ID: {{ account.account_id }}
+                            </p>
+
+                        </article>
+
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-state">
+                        <h3>No accounts found</h3>
+                        <p>You don't have any bank accounts yet.</p>
+                    </div>
+                {% endif %}
+
+            </div>
+        </section>
+
+        <!-- QUICK ACTIONS -->
+        <section class="section-block">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-subtitle">BANKING SERVICES</p>
+                    <h2>Quick Actions</h2>
+                </div>
+            </div>
+
+            <div class="actions-grid">
+
+                <a href="{{ url_for('deposit') }}" class="action-card">
+                    <span class="action-icon deposit-icon">＋</span>
+                    <h3>Deposit Money</h3>
+                    <p>Add money to your account</p>
+                    <span class="action-arrow">→</span>
+                </a>
+
+                <a href="{{ url_for('withdraw') }}" class="action-card">
+                    <span class="action-icon withdraw-icon">－</span>
+                    <h3>Withdraw Money</h3>
+                    <p>Withdraw from your account</p>
+                    <span class="action-arrow">→</span>
+                </a>
+
+                <a href="{{ url_for('transfer') }}" class="action-card">
+                    <span class="action-icon transfer-icon">⇄</span>
+                    <h3>Transfer Money</h3>
+                    <p>Send money to another account</p>
+                    <span class="action-arrow">→</span>
+                </a>
+
+                <a href="{{ url_for('history') }}" class="action-card">
+                    <span class="action-icon history-icon">◷</span>
+                    <h3>Transaction History</h3>
+                    <p>View all your transactions</p>
+                    <span class="action-arrow">→</span>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- RECENT TRANSACTIONS -->
+        <section class="section-block">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-subtitle">ACCOUNT ACTIVITY</p>
+                    <h2>Recent Transactions</h2>
+                </div>
+
+                <a href="{{ url_for('history') }}" class="view-all">
+                    View All →
+                </a>
+            </div>
+
+            <div class="table-container">
+
+                {% if transactions %}
+                    <table class="dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for transaction in transactions %}
+                                <tr>
+                                    <td>#{{ transaction.transaction_id }}</td>
+
+                                    <td>
+                                        <span class="transaction-type">
+                                            {{ transaction.transaction_type }}
+                                        </span>
+                                    </td>
+
+                                    <td class="transaction-amount">
+                                        {{ "%.2f"|format(transaction.amount|float) }}
+                                    </td>
+
+                                    <td>
+                                        {% if transaction.status == 'SUCCESS' %}
+                                            <span class="status-success">Success</span>
+                                        {% else %}
+                                            <span class="status-failed">
+                                                {{ transaction.status }}
+                                            </span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {{ transaction.created_at.strftime('%Y-%m-%d %H:%M') if transaction.created_at else 'N/A' }}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <div class="empty-table">
+                        <p>No transactions yet.</p>
+                    </div>
+                {% endif %}
+
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            <p>© 2026 BankSystem. All rights reserved.</p>
+            <p>Secure Banking Management System</p>
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>

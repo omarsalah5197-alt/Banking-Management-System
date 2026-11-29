@@ -1,0 +1,609 @@
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* =========================================
+   AUTHENTICATION: LOGIN & REGISTER
+========================================= */
+
+.auth-page {
+  background: #eef2f7;
+  min-height: 100vh;
+}
+
+.auth-page .container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.auth-page .form-box {
+  background: #fff;
+  width: 100%;
+  max-width: 430px;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+.auth-page .form-box h1 {
+  color: #142b4a;
+  margin: 0 0 10px;
+}
+
+.auth-page .form-box > p {
+  color: #718096;
+  margin-bottom: 25px;
+}
+
+.auth-page label {
+  display: block;
+  color: #26364a;
+  margin: 15px 0 8px;
+  font-weight: bold;
+}
+
+.auth-page input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+}
+
+.auth-page input:focus {
+  border-color: #2674ce;
+}
+
+.auth-page button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 25px;
+  background: #17365d;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.auth-page button:hover {
+  background: #24538b;
+}
+
+.auth-page .footer {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.auth-page a {
+  color: #2674ce;
+}
+
+.auth-page .message {
+  background: #edf4ff;
+  color: #17365d;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+/* =========================================
+   BANKING OPERATIONS
+   DEPOSIT / WITHDRAW / TRANSFER
+========================================= */
+
+.operation-page {
+  background: #eef2f7;
+  min-height: 100vh;
+}
+
+.operation-page .operation-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.operation-page .operation-card {
+  background: #fff;
+  width: 100%;
+  max-width: 480px;
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+.operation-page .operation-card h1 {
+  margin: 25px 0 10px;
+  color: #142b4a;
+}
+
+.operation-page .operation-card > p {
+  color: #718096;
+  margin-bottom: 25px;
+}
+
+.operation-page .operation-card label {
+  display: block;
+  margin: 18px 0 8px;
+  font-weight: bold;
+  color: #26364a;
+}
+
+.operation-page .operation-card input,
+.operation-page .operation-card select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  font-size: 15px;
+  background: white;
+}
+
+.operation-page .operation-card input:focus,
+.operation-page .operation-card select:focus {
+  outline: none;
+  border-color: #2674ce;
+}
+
+.operation-page .operation-card button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 25px;
+  background: #17365d;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.operation-page .operation-card button:hover {
+  background: #24538b;
+}
+
+.operation-page .operation-card .dash {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 7px;
+  background: #123b68;
+  color: white;
+  font-size: 14px;
+}
+
+.operation-page .operation-card .dash:hover {
+  background: #1e528a;
+}
+
+.operation-page .message {
+  background: #edf4ff;
+  color: #17365d;
+  padding: 13px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+/* =========================================
+   CUSTOMER DASHBOARD
+========================================= */
+
+.dashboard-page {
+  min-height: 100vh;
+  background: #f4f7fb;
+  color: #1f2937;
+}
+
+.dashboard-page .dashboard-wrapper {
+  min-height: 100vh;
+}
+
+.dashboard-page .dashboard-navbar {
+  min-height: 75px;
+  padding: 15px 6%;
+  background: #123b68;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.dashboard-page .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.dashboard-page .brand-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: white;
+  color: #123b68;
+}
+
+.dashboard-page .brand-highlight {
+  color: #8fc5ff;
+}
+
+.dashboard-page .nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.dashboard-page .nav-actions a {
+  color: #eaf2ff;
+  font-size: 14px;
+}
+
+.dashboard-page .nav-actions a:hover {
+  color: white;
+}
+
+.dashboard-page .logout-btn {
+  margin: 0;
+  padding: 10px 17px;
+  width: auto;
+  background: #ffffff;
+  color: #123b68;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.dashboard-page .logout-btn:hover {
+  background: #e5efff;
+}
+
+.dashboard-page .dashboard-content {
+  width: 90%;
+  max-width: 1250px;
+  margin: 35px auto;
+}
+
+.dashboard-page .welcome-section {
+  background: linear-gradient(120deg, #123b68, #24649d);
+  color: white;
+  border-radius: 16px;
+  padding: 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.dashboard-page .welcome-section h1 {
+  color: white;
+  font-size: 28px;
+  margin: 10px 0;
+}
+
+.dashboard-page .welcome-section p {
+  color: #dbeafe;
+}
+
+.dashboard-page .welcome-label {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+}
+
+.dashboard-page .welcome-icon {
+  font-size: 55px;
+  color: #b9dcff;
+}
+
+.dashboard-page .dashboard-message {
+  padding: 13px 16px;
+  background: #e0f2fe;
+  color: #075985;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.dashboard-page .section-block {
+  margin-bottom: 35px;
+}
+
+.dashboard-page .section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.dashboard-page .section-heading h2 {
+  color: #142b4a;
+  font-size: 21px;
+  margin: 0;
+}
+
+.dashboard-page .section-subtitle {
+  color: #8290a3;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.dashboard-page .account-count {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.dashboard-page .accounts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.dashboard-page .account-card {
+  background: white;
+  border: 1px solid #e7edf5;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.dashboard-page .account-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.dashboard-page .account-label {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: bold;
+}
+
+.dashboard-page .status-active,
+.dashboard-page .status-frozen,
+.dashboard-page .status-success,
+.dashboard-page .status-failed {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.dashboard-page .status-active,
+.dashboard-page .status-success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.dashboard-page .status-frozen,
+.dashboard-page .status-failed {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.dashboard-page .account-number {
+  color: #64748b;
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.dashboard-page .balance-label {
+  color: #8290a3;
+  font-size: 13px;
+}
+
+.dashboard-page .account-balance {
+  color: #123b68;
+  font-size: 30px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-page .account-id {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.dashboard-page .empty-state {
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+  text-align: center;
+  color: #64748b;
+}
+
+.dashboard-page .actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+}
+
+.dashboard-page .action-card {
+  position: relative;
+  background: white;
+  border: 1px solid #e7edf5;
+  padding: 22px;
+  border-radius: 13px;
+  color: #17365d;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.dashboard-page .action-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-page .action-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #eaf2ff;
+  color: #123b68;
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.dashboard-page .action-card strong {
+  display: block;
+  font-size: 16px;
+}
+
+.dashboard-page .action-card p {
+  color: #8290a3;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.dashboard-page .action-arrow {
+  position: absolute;
+  right: 20px;
+  top: 25px;
+  font-size: 20px;
+  color: #94a3b8;
+}
+
+.dashboard-page .table-container {
+  background: white;
+  padding: 20px;
+  border-radius: 13px;
+  overflow-x: auto;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.dashboard-page .dashboard-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+}
+
+.dashboard-page .dashboard-table th,
+.dashboard-page .dashboard-table td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid #e8edf3;
+  font-size: 13px;
+}
+
+.dashboard-page .dashboard-table th {
+  background: #f8fafc;
+  color: #64748b;
+}
+
+.dashboard-page .dashboard-table tr:hover td {
+  background: #fafcff;
+}
+
+.dashboard-page .transaction-type {
+  color: #123b68;
+  font-weight: bold;
+}
+
+.dashboard-page .transaction-amount {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.dashboard-page .empty-table {
+  text-align: center;
+  color: #8290a3;
+  padding: 25px;
+}
+
+.dashboard-page .view-all {
+  color: #2674ce;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.dashboard-page .dashboard-footer {
+  text-align: center;
+  padding: 25px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+  .operation-page .operation-card {
+    padding: 25px;
+  }
+
+  .dashboard-page .dashboard-content {
+    width: 94%;
+    margin: 22px auto;
+  }
+
+  .dashboard-page .dashboard-navbar {
+    padding: 15px 4%;
+  }
+
+  .dashboard-page .welcome-section {
+    padding: 25px;
+  }
+
+  .dashboard-page .welcome-section h1 {
+    font-size: 23px;
+  }
+
+  .dashboard-page .welcome-icon {
+    font-size: 35px;
+  }
+
+  .dashboard-page .nav-actions {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .dashboard-page .section-heading {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 450px) {
+  .auth-page .form-box {
+    padding: 25px;
+  }
+
+  .dashboard-page .welcome-icon {
+    display: none;
+  }
+}

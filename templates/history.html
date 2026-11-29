@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction History | BankPro</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1f2937;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #123b68;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .navbar h2 {
+            font-size: 21px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+            font-size: 14px;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+        .logout-form {
+            display: inline;
+        }
+
+        .logout-button {
+            background: transparent;
+            border: none;
+            color: white;
+            cursor: pointer;
+            margin-left: 18px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .logout-button:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 35px auto;
+        }
+
+        .page-header {
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #64748b;
+        }
+
+        .message {
+            background: #e0f2fe;
+            color: #075985;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .table-card {
+            background: white;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        th, td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        th {
+            color: #475569;
+            background: #f8fafc;
+        }
+
+        tr:hover td {
+            background: #fafcff;
+        }
+
+        .type, .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .type {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .status-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-failed {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-other {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .account-number {
+            font-weight: bold;
+            color: #123b68;
+            white-space: nowrap;
+        }
+
+        .amount {
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .empty {
+            text-align: center;
+            color: #64748b;
+            padding: 35px 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            background: #123b68;
+            color: white;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            background: #1e528a;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 16px 5%;
+            }
+
+            .navbar a {
+                margin-left: 0;
+                margin-right: 12px;
+            }
+
+            .logout-button {
+                margin-left: 0;
+                margin-right: 12px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .table-card {
+                padding: 12px;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>BankPro</h2>
+
+        <div>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('history') }}">History</a>
+
+            {% if session.get('role') == 'ADMIN' %}
+                <a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('logout') }}" class="logout-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="logout-button">Logout</button>
+            </form>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <div class="page-header">
+            <h1>Transaction History</h1>
+            <p>Review your account transactions and transfer details.</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <section class="table-card">
+
+            {% if transactions %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Type</th>
+                            <th>Direction</th>
+                            <th>Sender Account</th>
+                            <th>Receiver Account</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for transaction in transactions %}
+                            <tr>
+                                <td>#{{ transaction.transaction_id }}</td>
+
+                                <td>
+                                    <span class="type">
+                                        {{ transaction.transaction_type }}
+                                    </span>
+                                </td>
+
+                                <td>{{ transaction.direction }}</td>
+
+                                <td class="account-number">
+                                    {{ transaction.from_account or "—" }}
+                                </td>
+
+                                <td class="account-number">
+                                    {{ transaction.to_account or "—" }}
+                                </td>
+
+                                <td class="amount">
+                                    {{ "%.2f"|format(transaction.amount|float) }}
+                                    EGP
+                                </td>
+
+                                <td>
+                                    {% set current_status = transaction.status|string|upper %}
+
+                                    {% if current_status == "SUCCESS" %}
+                                        <span class="status status-success">SUCCESS</span>
+                                    {% elif current_status == "FAILED" %}
+                                        <span class="status status-failed">FAILED</span>
+                                    {% else %}
+                                        <span class="status status-other">
+                                            {{ transaction.status }}
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if transaction.created_at %}
+                                        {{ transaction.created_at.strftime("%Y-%m-%d %H:%M") }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="empty">
+                    <h3>No transactions found</h3>
+                    <p>Your transactions will appear here when available.</p>
+                </div>
+            {% endif %}
+
+        </section>
+
+        <a class="back-link" href="{{ url_for('dashboard') }}">
+            ← Back to Dashboard
+        </a>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,514 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | BankPro</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1f2937;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #123b68;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .navbar h2 {
+            font-size: 21px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+            font-size: 14px;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+        .logout-form {
+            display: inline;
+        }
+
+        .logout-button {
+            background: transparent;
+            border: none;
+            color: white;
+            cursor: pointer;
+            margin-left: 18px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .logout-button:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 35px auto;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #64748b;
+        }
+
+        .message {
+            background: #e0f2fe;
+            color: #075985;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card,
+        .section-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-card p {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            font-size: 25px;
+            color: #123b68;
+            overflow-wrap: anywhere;
+        }
+
+        .stat-card small {
+            font-size: 13px;
+        }
+
+        .section-card {
+            margin-bottom: 25px;
+            overflow-x: auto;
+        }
+
+        .section-card h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #475569;
+        }
+
+        tr:hover td {
+            background: #fafcff;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .failed {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .other {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-form input {
+            flex: 1;
+            min-width: 220px;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .search-form button,
+        .clear-button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            background: #123b68;
+            color: white;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .search-form button:hover,
+        .clear-button:hover {
+            background: #1e528a;
+        }
+
+        .account-number {
+            color: #123b68;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .empty {
+            text-align: center;
+            color: #64748b;
+            padding: 30px 10px;
+        }
+
+        .footer {
+            margin-top: 25px;
+            color: #64748b;
+            font-size: 13px;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 16px 5%;
+            }
+
+            .navbar a {
+                margin-left: 0;
+                margin-right: 12px;
+            }
+
+            .logout-button {
+                margin-left: 0;
+                margin-right: 12px;
+            }
+
+            .container {
+                width: 94%;
+                margin: 25px auto;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .section-card {
+                padding: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>Banking System - Admin</h2>
+
+        <div>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('history') }}">History</a>
+            <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+
+            <form method="POST" action="{{ url_for('logout') }}" class="logout-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="logout-button">Logout</button>
+            </form>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <header class="header">
+            <h1>Admin Dashboard</h1>
+            <p>Overview of the banking system.</p>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Users</p>
+                <h2>{{ total_users }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Accounts</p>
+                <h2>{{ total_accounts }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Balance</p>
+                <h2>
+                    {{ "%.2f"|format(total_balance|float) }}
+                    <small>EGP</small>
+                </h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Transactions</p>
+                <h2>{{ total_transactions }}</h2>
+            </div>
+
+        </section>
+
+        <section class="section-card">
+
+            <h2>User Management</h2>
+
+            <form
+                class="search-form"
+                method="GET"
+                action="{{ url_for('admin_dashboard') }}"
+            >
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Search by name, email or account number..."
+                    value="{{ search_query }}"
+                >
+
+                <button type="submit">Search</button>
+
+                {% if search_query %}
+                    <a class="clear-button" href="{{ url_for('admin_dashboard') }}">
+                        Clear
+                    </a>
+                {% endif %}
+            </form>
+
+            {% if users %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Account Number</th>
+                            <th>Balance</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for user in users %}
+                            <tr>
+                                <td>{{ user.user_id }}</td>
+                                <td>{{ user.full_name }}</td>
+                                <td>{{ user.email }}</td>
+                                <td>{{ user.role }}</td>
+
+                                <td class="account-number">
+                                    {{ user.account_number or "No Account" }}
+                                </td>
+
+                                <td>
+                                    {% if user.balance is not none %}
+                                        {{ "%.2f"|format(user.balance|float) }}
+                                        {{ user.currency or "EGP" }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if user.status == "ACTIVE" %}
+                                        <span class="status success">ACTIVE</span>
+                                    {% elif user.status == "FROZEN" %}
+                                        <span class="status failed">FROZEN</span>
+                                    {% else %}
+                                        <span class="status other">—</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            {% else %}
+                <div class="empty">
+                    <h3>No users found</h3>
+                    <p>Try another search term.</p>
+                </div>
+            {% endif %}
+
+        </section>
+
+        <section class="section-card">
+
+            <h2>Recent Transactions</h2>
+
+            <form
+                method="GET"
+                action="{{ url_for('admin_dashboard') }}"
+                class="search-form"
+            >
+                <input
+                    type="text"
+                    name="transaction_q"
+                    placeholder="Search by transaction ID, name or account..."
+                    value="{{ transaction_query }}"
+                >
+
+                <button type="submit">Search Transactions</button>
+
+                <a href="{{ url_for('admin_dashboard') }}" class="clear-button">
+                    Clear
+                </a>
+            </form>
+
+            {% if recent_transactions %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Type</th>
+                            <th>Sender Account</th>
+                            <th>Receiver Account</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for transaction in recent_transactions %}
+                            <tr>
+                                <td>#{{ transaction.transaction_id }}</td>
+                                <td>{{ transaction.full_name or "—" }}</td>
+                                <td>{{ transaction.transaction_type }}</td>
+
+                                <td class="account-number">
+                                    {{ transaction.from_account or "—" }}
+                                </td>
+
+                                <td class="account-number">
+                                    {{ transaction.to_account or "—" }}
+                                </td>
+
+                                <td>
+                                    {{ "%.2f"|format(transaction.amount|float) }} EGP
+                                </td>
+
+                                <td>
+                                    {% set current_status = transaction.status|string|upper %}
+
+                                    {% if current_status == "SUCCESS" %}
+                                        <span class="status success">SUCCESS</span>
+                                    {% elif current_status == "FAILED" %}
+                                        <span class="status failed">FAILED</span>
+                                    {% else %}
+                                        <span class="status other">
+                                            {{ transaction.status }}
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if transaction.created_at %}
+                                        {{ transaction.created_at.strftime("%Y-%m-%d %H:%M") }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            {% else %}
+                <div class="empty">
+                    <h3>No transactions yet</h3>
+                    <p>Recent transactions will appear here.</p>
+                </div>
+            {% endif %}
+
+        </section>
+
+        <div class="footer">
+            Banking Management System — Educational Project
+        </div>
+
+    </main>
+
+</body>
+</html>
